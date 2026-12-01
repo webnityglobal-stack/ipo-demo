@@ -8,55 +8,66 @@ const IpoGmpSection = () => {
   const gmpList = IPO_LIST.filter((ipo) => ipo.status !== 'listed');
 
   return (
-    <section id="ipo-gmp" className="section-block">
-      <div className="section-header">
-        <h2>IPO GMP (Grey Market Premium)</h2>
-        <p className="section-desc">
+    <section id="ipo-gmp" className="mb-8">
+      <div className="mb-3">
+        <h2 className="text-lg font-bold text-slate-900">IPO GMP (Grey Market Premium)</h2>
+        <p className="text-xs text-slate-500">
           Indicative dummy Grey Market Premium and estimated listing price for active, upcoming, and closed IPOs.
         </p>
       </div>
 
-      <div className="table-wrap">
-        <table className="ipo-table">
+      <div className="overflow-x-auto bg-white border border-slate-200 rounded-md">
+        <table className="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
-            <tr>
-              <th>IPO Name</th>
-              <th>Status</th>
-              <th>Upper Issue Price</th>
-              <th>Dummy GMP (₹)</th>
-              <th>Est. Listing Price</th>
-              <th>Est. Gain / Loss</th>
-              <th>Last Updated</th>
+            <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs">
+              <th className="py-2.5 px-3 font-semibold">IPO Name</th>
+              <th className="py-2.5 px-3 font-semibold whitespace-nowrap">Status</th>
+              <th className="py-2.5 px-3 font-semibold whitespace-nowrap">Upper Issue Price</th>
+              <th className="py-2.5 px-3 font-semibold whitespace-nowrap">Dummy GMP (₹)</th>
+              <th className="py-2.5 px-3 font-semibold whitespace-nowrap">Est. Listing Price</th>
+              <th className="py-2.5 px-3 font-semibold whitespace-nowrap">Est. Gain / Loss</th>
+              <th className="py-2.5 px-3 font-semibold whitespace-nowrap">Last Updated</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-slate-200">
             {gmpList.map((ipo) => {
               const { estListing, gmpPercent } = getGmpMetrics(ipo);
               const isPositive = ipo.gmp >= 0;
               return (
                 <tr key={ipo.id}>
-                  <td>
-                    <Link to={`/ipo/${ipo.slug}`} className="company-link">
+                  <td className="py-2.5 px-3 min-w-[210px]">
+                    <Link
+                      to={`/ipo/${ipo.slug}`}
+                      className="font-semibold text-blue-700 hover:underline"
+                    >
                       {ipo.companyName}
                     </Link>
-                    <div className="cell-sub">
+                    <div className="text-[11px] text-slate-500 mt-0.5">
                       {ipo.board} · Lot {ipo.lotSize} shares
                     </div>
                   </td>
-                  <td>
+                  <td className="py-2.5 px-3 whitespace-nowrap">
                     <StatusBadge status={ipo.status} />
                   </td>
-                  <td>₹{ipo.priceMax}</td>
-                  <td className={isPositive ? 'text-gain' : 'text-loss'}>
+                  <td className="py-2.5 px-3 whitespace-nowrap text-slate-700">₹{ipo.priceMax}</td>
+                  <td
+                    className={`py-2.5 px-3 whitespace-nowrap font-semibold ${
+                      isPositive ? 'text-emerald-700' : 'text-red-700'
+                    }`}
+                  >
                     {isPositive ? `+₹${ipo.gmp}` : `-₹${Math.abs(ipo.gmp)}`}
                   </td>
-                  <td>
-                    <strong>₹{estListing}</strong>
+                  <td className="py-2.5 px-3 whitespace-nowrap font-semibold text-slate-900">
+                    ₹{estListing}
                   </td>
-                  <td className={isPositive ? 'text-gain' : 'text-loss'}>
+                  <td
+                    className={`py-2.5 px-3 whitespace-nowrap font-semibold ${
+                      isPositive ? 'text-emerald-700' : 'text-red-700'
+                    }`}
+                  >
                     {isPositive ? `+${gmpPercent}%` : `${gmpPercent}%`}
                   </td>
-                  <td>{ipo.gmpUpdated}</td>
+                  <td className="py-2.5 px-3 whitespace-nowrap text-slate-600">{ipo.gmpUpdated}</td>
                 </tr>
               );
             })}

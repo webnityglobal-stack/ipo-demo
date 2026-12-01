@@ -22,8 +22,8 @@ const Home = () => {
   }, [hash]);
 
   return (
-    <main className="container main-content">
-      <MarketOverview />
+    <main className="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 pb-10">
+      {/* <MarketOverview /> */}
       <SearchAndFilter />
       <OpenIpos />
       <UpcomingIpos />

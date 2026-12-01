@@ -55,20 +55,23 @@ const MarketOverview = () => {
   ];
 
   return (
-    <section id="overview" className="section-block">
-      <div className="section-header">
-        <h2>IPO Market Overview</h2>
-        <p className="section-desc">
+    <section id="overview" className="mb-8">
+      <div className="mb-3">
+        <h2 className="text-lg font-bold text-slate-900">IPO Market Overview</h2>
+        <p className="text-xs text-slate-500">
           Summary of active, upcoming, closed, and recently listed dummy IPO issues.
         </p>
       </div>
 
-      <div className="overview-grid">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {cards.map((card) => (
-          <div key={card.label} className="summary-card">
-            <div className="card-label">{card.label}</div>
-            <div className="card-value">{card.value}</div>
-            <div className="card-sub">{card.sub}</div>
+          <div
+            key={card.label}
+            className="bg-white border border-slate-200 rounded-md px-3.5 py-3"
+          >
+            <div className="text-xs text-slate-500 mb-1">{card.label}</div>
+            <div className="text-xl font-bold text-slate-900 mb-0.5">{card.value}</div>
+            <div className="text-[11px] text-slate-600">{card.sub}</div>
           </div>
         ))}
       </div>

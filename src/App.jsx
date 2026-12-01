@@ -5,7 +5,7 @@ import Footer from './components/Footer';
 
 const App = () => {
   return (
-    <div className="app-shell">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
       <Header />
       <AppRoutes />
       <Footer />
